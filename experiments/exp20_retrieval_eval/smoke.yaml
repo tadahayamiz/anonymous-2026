@@ -1,0 +1,54 @@
+exp_name: exp20_retrieval_eval
+output_root: results
+run_name: smoke_large_seed0
+
+# strict mode: fail-fast (no auto inference / glob fallbacks)
+strict: true
+
+seed: 0
+device: cuda
+
+# shared cache root (optional)
+cache_root: results/_shared_cache_features
+
+# ====== REAL DATA REQUIRED ======
+# - pretrain.root / pretrain.exp_name should point to a directory where ckpts exist
+# - dataset.data_root should point to your PCam H5 directory
+pretrain:
+  root: results
+  exp_name: exp10_center_pretrain
+  regime: large
+  seed: 0
+  init_mode: scratch
+  run_name: large_scratch_seed0
+
+ckpt_policy:
+  max_ckpts: 2
+
+dataset:
+  kind: pcam_h5
+  data_root: __REPLACE_WITH_PCAM_H5_ROOT__
+  # For strict mode with torchvision-style PCam exports (x/y stored in separate H5 files)
+  x_path_template: camelyonpatch_level_2_split_{split}_x.h5
+  y_path_template: camelyonpatch_level_2_split_{split}_y.h5
+  split_name_map:
+    val: valid
+  x_key: x
+  y_key: y
+  img_size: 96
+  n_samples: 256
+  indices_seed: 0
+  batch_size: 128
+  num_workers: 2
+
+embedding:
+  layer: stage4
+  dtype: fp16
+  cache_policy: use
+
+retrieval:
+  split: val
+  k: [10]
+  pair_mode: consecutive
+
+write_done_file: true

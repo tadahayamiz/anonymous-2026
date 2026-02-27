@@ -1,0 +1,21 @@
+exp_name: exp31_rep_stage_embeddings
+output_root: results
+run_name: rep_metrics_smoke
+append_timestamp: true
+
+seed: 0
+
+artifacts_root: artifacts
+
+analysis:
+  split: val
+  layers: [stage3, stage4]
+  # Recommended: point to the exp30 run directory that produced summary.json.
+  # Example override:
+  #   --override 'analysis.upstream_exp30.run_dir=results/exp30_rep_compute/extract_embeddings_smoke'
+  upstream_exp30: null
+
+  # Advanced/manual: explicit list of feat_ids (kept for completeness)
+  runs: []
+
+write_done_file: true

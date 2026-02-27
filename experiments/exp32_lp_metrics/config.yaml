@@ -1,0 +1,55 @@
+exp_name: exp32_lp_metrics
+output_root: results
+run_name: fig3a_metrics
+append_timestamp: true
+
+seed: 0
+
+# Set to a real artifacts root via CLI override or env injection.
+artifacts_root: artifacts
+cache_root: artifacts
+
+# Required: eval_id from exp20 (retrieval_metrics.json)
+eval_id: ""
+
+device: cpu
+
+pretrain:
+  root: results
+  exp_name: exp10_center_pretrain
+  run_name: ""  # REQUIRED
+  ckpt_subdir: ckpts
+
+dataset:
+  # For PCam H5 (torchvision style), set kind=pcam_h5 and point data_root to the directory containing *_x.h5/*_y.h5.
+  kind: pcam_h5
+  data_root: ""
+  img_size: 96
+  batch_size: 256
+  num_workers: 2
+  # strict H5 templates (PCam torchvision)
+  strict: true
+  x_path_template: camelyonpatch_level_2_split_{split}_x.h5
+  y_path_template: camelyonpatch_level_2_split_{split}_y.h5
+  labels_key: y
+  # PCam uses split_valid in filenames, while configs often use split name "val"
+  split_name_map: {train: train, val: valid, test: test}
+  # H5PairDataset strict mode requires explicit keys
+  x_key: x
+  y_key: y
+
+embedding:
+  layer: stage4
+  dtype: fp16
+  cache_policy: use
+
+probe:
+  lambda: 1.0
+  split_train: train
+  split_eval: val
+
+instability:
+  k: 10
+  tau: 0.30
+
+write_done_file: true

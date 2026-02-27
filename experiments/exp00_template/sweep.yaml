@@ -1,0 +1,14 @@
+# Minimal sweep configuration.
+# This file is intentionally simple; adapt to your `scripts/run.py` sweep parser.
+
+base: config.yaml
+
+overrides:
+  - exp.run_name=template_seed0
+  - seed=0
+
+# Example multi-run:
+# overrides:
+#   - seed=0
+#   - seed=1
+#   - seed=2

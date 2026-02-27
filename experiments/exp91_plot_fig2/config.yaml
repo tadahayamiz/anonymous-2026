@@ -1,0 +1,47 @@
+exp_name: exp91_plot_fig2
+output_root: results
+run_name: fig2
+append_timestamp: true
+
+seed: 0
+
+artifacts_root: artifacts
+
+plot:
+  # Plot mode: auto (single if one analysis, aggregate if multiple) or one of:
+  #   - single        : plot per run within a single analysis
+  #   - aggregate     : mean±std across analyses on common steps
+  #   - overlay_lines : overlay per-analysis lines (no common-step requirement)
+  mode: null
+  # X-axis: step (ckpt step) or pair_index (0..T-1 for consecutive pairs)
+  x_axis: step
+  # If true, show (t→t+1) on the x label for pair_index plots (default: false)
+  show_pair_transition: false
+  analysis_id: null  # must be set (e.g., ana_xxxxx)
+  # Optional: aggregate across multiple analyses (e.g., seeds). If set, analysis_id is ignored.
+  analysis_ids: null
+  # Optional convenience: JSON file containing a list of analysis IDs.
+  analysis_ids_file: null
+  calib_analysis_id: null  # optional (exp34 analysis_id)
+  calib_mode: band  # band|line|both
+  emphasize: [stage3, stage4]
+  # Optional: subset of stages to plot, e.g. [stage4]
+  stages: null
+  # Which figures to emit: any of [ed, cka]
+  outputs: [ed, cka]
+  # Output filename prefix under run_dir/figs
+  out_prefix: fig2
+  # Optional: override default titles/labels
+  title: null
+  subtitle: null
+  x_label: null
+  y_label: null
+  # Legend policy (overlay_lines only): full|none|calib_only|stages_only
+  legend_policy: full
+
+  export:
+    # Output formats (vector first). Default: SVG only.
+    # Example: [svg, png] to additionally emit raster PNG.
+    formats: [svg]
+
+write_done_file: true

@@ -1,0 +1,27 @@
+exp_name: exp81_plot_loss_window
+output_root: results
+run_name: loss_window
+append_timestamp: true
+
+# Pretrain run directories (each must contain train_log.jsonl)
+input_root: results/exp10_ssl_pretrain
+input_runs: []
+
+plot:
+  # Late-phase window to highlight
+  window:
+    start_step: null
+    end_step: null
+    # If true, draw a shaded band between start/end. Otherwise draw two vertical lines.
+    shade: true
+
+  show_seeds: true
+  show_mean: true
+  with_grid: true
+  dpi: 200
+  title: "Training loss (late-phase window)"
+
+out:
+  filename: loss_window.png
+
+write_done_file: true

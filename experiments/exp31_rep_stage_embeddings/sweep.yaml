@@ -1,0 +1,39 @@
+variants:
+  # --- large scratch ---
+  - name: large_scratch_seed0
+    seed: 0
+    run_name: large_scratch_seed0
+    input_runs: [large_scratch_seed0]
+    pretrain: { run_name: large_scratch_seed0 }
+
+  - name: large_scratch_seed1
+    seed: 1
+    run_name: large_scratch_seed1
+    input_runs: [large_scratch_seed1]
+    pretrain: { run_name: large_scratch_seed1 }
+
+  # --- small scratch ---
+  - name: small_scratch_seed0
+    seed: 0
+    run_name: small_scratch_seed0
+    input_runs: [small_scratch_seed0]
+    pretrain: { run_name: small_scratch_seed0 }
+
+  - name: small_scratch_seed1
+    seed: 1
+    run_name: small_scratch_seed1
+    input_runs: [small_scratch_seed1]
+    pretrain: { run_name: small_scratch_seed1 }
+
+  # --- small imagenet ---
+  - name: small_imagenet_seed0
+    seed: 0
+    run_name: small_imagenet_seed0
+    input_runs: [small_imagenet_seed0]
+    pretrain: { run_name: small_imagenet_seed0 }
+
+  - name: small_imagenet_seed1
+    seed: 1
+    run_name: small_imagenet_seed1
+    input_runs: [small_imagenet_seed1]
+    pretrain: { run_name: small_imagenet_seed1 }

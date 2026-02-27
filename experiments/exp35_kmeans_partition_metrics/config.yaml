@@ -1,0 +1,39 @@
+# experiments/exp35_kmeans_partition_metrics/config.yaml
+
+exp_name: exp35_kmeans_partition_metrics
+run_name: run
+append_timestamp: true
+
+seed: 0
+output_root: results
+
+# Artifact root (shared across experiments)
+artifacts_root: artifacts
+
+# Required: eval_id produced by exp20_retrieval_eval
+eval_id: ""
+
+# Use only the last (W+1) checkpoints to form W consecutive pairs.
+# Set to 0 to use all checkpoints in the eval.
+late_phase_window: 50
+
+split: val
+
+kmeans:
+  # K sweep for Fig3A
+  Ks: [10, 20, 50, 100]
+  # For Floor: number of alternative initializations per checkpoint.
+  # We compute ARI(init0, init_r) for r=1..R-1, for every checkpoint.
+  floor_restarts: 10
+  # For k-means itself
+  max_iter: 300
+  tol: 1.0e-4
+  # Base random_state for init0
+  random_state: 0
+
+heatmap:
+  representative_K: 20
+  # Heatmap examples are *visual aids* only.
+  # We choose a representative checkpoint/pair deterministically.
+  # - floor_ckpt: choose the last checkpoint in the selected window.
+  # - consecutive_pair: choose the last consecutive pair in the window.

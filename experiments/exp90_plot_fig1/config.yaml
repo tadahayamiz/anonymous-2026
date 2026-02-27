@@ -1,0 +1,110 @@
+exp_name: exp90_plot_fig1
+output_root: results
+run_name: fig1_large_scratch_meanstd
+append_timestamp: true
+
+# Safety default:
+# - To avoid silently plotting unrelated legacy runs, the default paths are placeholders.
+input_root: "__TO_BE_OVERRIDDEN__"
+input_runs: ["__TO_BE_OVERRIDDEN__"]
+
+plot:
+  # meanstd: legacy plot (mean±std with optional seed lines)
+  # ecdf: seed-aware ECDF (thin per-seed + thick median + IQR band)
+  mode: ecdf
+  metric: both
+  ks: [10, 20]
+  show_seeds: true
+  # Used only for plot.mode: ecdf (single-condition mode; ignored when groups is set)
+  show_band: true
+  # Optional: overlay multiple conditions (used only for plot.mode: ecdf)
+  groups:
+    - label: drift
+      input_root: "__TO_BE_OVERRIDDEN__"
+      input_runs: ["__TO_BE_OVERRIDDEN__"]
+      show_seeds: true
+      show_band: true
+    - label: fp16_vs_fp32
+      input_root: "__TO_BE_OVERRIDDEN__"
+      input_runs: ["__TO_BE_OVERRIDDEN__"]
+      show_seeds: false
+      show_band: false
+    - label: approx_search
+      input_root: "__TO_BE_OVERRIDDEN__"
+      input_runs: ["__TO_BE_OVERRIDDEN__"]
+      show_seeds: false
+      show_band: false
+  dpi: 200
+  export:
+    # Output formats (vector first). Default: SVG only.
+    # Example: [svg, png] to additionally emit raster PNG.
+    formats: [svg]
+  with_grid: true
+
+  # ---- paper-friendly style/title overrides ----
+  # Use Python format placeholders if desired:
+  #   {metric} {k} {layer} {split} {mode}
+  title_ecdf_overlay: "Retrieval non-equivalence (ECDF overlay)"
+  # Leave empty to suppress, or set e.g. "Retrieval instability (ECDF)"
+  title_ecdf: ""
+  # Small top-right note inside the axes.
+  # Default: disabled (keep the panel clean for paper). Override if needed.
+  subtitle: ""
+
+  # Legend styling (paper-friendly; avoid occluding curves)
+  legend:
+    loc: "upper left"
+    frameon: true
+    framealpha: 0.85
+    facecolor: "white"
+    edgecolor: "none"
+
+  # Global styling defaults (used when plot.groups is present)
+  style:
+    # thin per-seed lines
+    seed_color: "#B0B0B0"
+    seed_alpha: 0.30
+    seed_lw: 1.0
+    # median line (single-condition ecdf only)
+    median_lw: 3.0
+    band_alpha: 0.12
+
+  # Optional per-metric x-limits to avoid right-edge clipping
+  xlim:
+    spearman: [0.40, 1.01]
+    jaccard: [0.40, 1.01]
+
+  # Per-group style overrides keyed by plot.groups[].label
+  # (effective in overlay mode only)
+  group_styles:
+    drift:
+      color: "#1f77b4"
+      lw: 3.2
+      ls: "-"
+      zorder: 5
+      band_alpha: 0.18
+      # seed lines for drift only (optional)
+      seed_color: "#B0B0B0"
+      seed_alpha: 0.28
+      seed_lw: 1.0
+    fp16_vs_fp32:
+      # lighter gray so it doesn't dominate
+      color: "#9E9E9E"
+      lw: 2.6
+      ls: "--"
+      zorder: 6
+      alpha: 0.90
+    approx_search:
+      # lighter brown so it doesn't dominate
+      color: "#C49C94"
+      lw: 2.6
+      ls: "-."  # can be overridden by CLI if desired
+      zorder: 4
+      alpha: 0.90
+  # Optional: similarity-gap companion panel
+  # (requires retrieval_metrics.json to include gap_by_k)
+  gap:
+    enabled: false
+    k: 20
+
+write_done_file: true

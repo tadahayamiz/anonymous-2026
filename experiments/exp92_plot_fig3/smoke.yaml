@@ -1,0 +1,22 @@
+exp_name: exp92_plot_fig3
+run_name: fig3_smoke
+append_timestamp: false
+output_root: results
+
+seed: 0
+
+artifacts_root: artifacts
+
+# Disable panels for smoke (no artifacts required).
+plot:
+  mode: paper
+  outputs: []
+
+# Smoke: run without exemplar (metrics-only).
+plot_exemplars: false
+plot_prototype_gallery: false
+graph_analysis_id: ""
+lp_analysis_id: ""
+kmeans_analysis_ids: ""
+
+write_done_file: true

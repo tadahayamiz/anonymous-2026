@@ -1,0 +1,20 @@
+exp_name: exp90_plot_fig1
+output_root: results
+run_name: fig1_smoke
+append_timestamp: false
+
+# ====== REAL DATA REQUIRED ======
+# input_root should point to an exp20/exp02 directory that contains the expected
+# run subdirectories and retrieval_metrics.json.
+input_root: __REPLACE_WITH_EXP20_OR_EXP02_ROOT__
+input_runs:
+  - __REPLACE_WITH_RUN_NAME__
+
+plot:
+  metric: both
+  ks: [10]
+  show_seeds: false
+  dpi: 150
+  with_grid: false
+
+write_done_file: true

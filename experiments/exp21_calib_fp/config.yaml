@@ -1,0 +1,47 @@
+exp_name: exp21_calib_fp
+output_root: results
+run_name: calib_fp16_fp32_toy
+append_timestamp: true
+
+seed: 0
+
+# CI/smoke default
+# This exp is intentionally separated from exp20 (drift) to keep the artifact chain clean.
+toy: true
+toy_cfg:
+  n_ckpts: 8
+  n: 64
+  d: 16
+
+# Real-mode inputs
+# NOTE: exp21 requires the same dataset/split/ckpts as exp20 to enable ECDF overlays.
+dataset:
+  kind: pcam_h5
+  data_root: "__TO_BE_OVERRIDDEN__"
+  img_size: 96
+  batch_size: 256
+  num_workers: 2
+  # split indices policy (artifact-backed)
+  indices_seed: 0
+  n_samples: 1000
+
+pretrain:
+  root: results
+  exp_name: exp10_ssl_pretrain
+  run_name: "__TO_BE_OVERRIDDEN__"
+
+ckpt_policy:
+  max_ckpts: 30
+  start_from_step: null
+
+embedding:
+  layer: stage4
+  cache_policy: use
+
+eval_cfg:
+  split: val
+  dtype_a: fp16
+  dtype_b: fp32
+
+ks: [20]
+write_done_file: true

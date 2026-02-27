@@ -1,0 +1,5 @@
+name: simsiam_resnet
+ssl:
+  method: simsiam
+model:
+  backbone: resnet18

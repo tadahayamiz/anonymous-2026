@@ -1,0 +1,63 @@
+seed: 0
+output_root: null
+exp_name: exp10_ssl_pretrain
+run_name: null
+aug:
+  name: weak
+dataset:
+  kind: pcam_h5
+  data_root: null
+  x_path_template: '{data_root}/crc_split_{split}_x.h5'
+  y_path_template: '{data_root}/crc_split_{split}_y.h5'
+  split_name_map:
+    val: valid
+split: train
+ssl:
+  method: bt
+  lambda_offdiag: 0.005
+  out_dim: 4096
+  teacher_temp: 0.04
+  student_temp: 0.1
+  center_momentum: 0.9
+  ema_momentum: 0.996
+model:
+  backbone: resnet18
+  imagenet_pretrained: false
+  vit_name: vit_small_patch16_224
+  proj_hidden_dim: 2048
+  proj_out_dim: 256
+  pred_hidden_dim: 128
+train:
+  img_size: 96
+  batch_size: 256
+  num_workers: 4
+  epochs: 50
+  lr: 0.0002
+  weight_decay: 0.0001
+  amp: true
+  log_every_n_steps: 50
+regime:
+  n_samples: 200000
+checkpoint_sampling:
+  every_n_steps: 200
+  max_ckpts: 30
+  pre_ckpts: 15
+  post_ckpts: 15
+  early_stop:
+    enabled: true
+    mode: ema_plateau_window
+    ema_alpha: 0.05
+    warmup_steps: 2000
+    improve_window_steps: 2000
+    min_rel_improve: 0.005
+    patience_windows: 3
+    require_pre_buffer_full: true
+checkpoint:
+  save_last: true
+  save_every_n_steps: 200
+  keep_max: 3
+write_done_file: true
+append_timestamp: false
+device: cuda
+artifacts_root: null
+cache_root: null

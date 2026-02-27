@@ -1,0 +1,27 @@
+exp_name: exp34_rep_calib_fp
+run_name: smoke
+append_timestamp: false
+output_root: results
+seed: 0
+
+artifacts:
+  kind: local
+  root: artifacts
+
+calib:
+  split: val
+  layers: [stage1]
+  # These are placeholders for smoke; the smoke runner should override to point
+  # at toy exp30 runs if available.
+  upstream_exp30_fp16:
+    run_dir: ""
+    output_root: results
+    exp_name: exp30_rep_compute
+    run_name: smoke_fp16
+  upstream_exp30_fp32:
+    run_dir: ""
+    output_root: results
+    exp_name: exp30_rep_compute
+    run_name: smoke_fp32
+  ckpt_steps: []
+  n_ckpts: 1

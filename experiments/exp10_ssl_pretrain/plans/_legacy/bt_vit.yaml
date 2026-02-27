@@ -1,0 +1,6 @@
+name: bt_vit
+ssl:
+  method: bt
+model:
+  backbone: vit
+  vit_name: vit_small_patch16_224

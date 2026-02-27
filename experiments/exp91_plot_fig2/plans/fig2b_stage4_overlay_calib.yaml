@@ -1,0 +1,32 @@
+# Fig2b: stage4 drift across seeds (CKA overlay) + fp16↔fp32 calibration line
+exp_name: exp91_plot_fig2
+output_root: results
+run_name: fig2b_stage4_overlay_calib
+append_timestamp: false
+seed: 0
+artifacts_root: artifacts
+
+plot:
+  mode: overlay_lines
+  # Provide analysis_ids_file at runtime (recommended)
+  analysis_ids_file: null
+  stages: [stage4]
+  emphasize: [stage4]
+  x_axis: pair_index
+  show_pair_transition: false
+  title: "Stage4 drift across seeds (CKA)"
+  subtitle: "PCam val, late-phase consecutive checkpoints"
+  x_label: "late-phase checkpoint pair index"
+  y_label: "linear CKA"
+  outputs: [cka]
+  out_prefix: fig2b
+  calib_analysis_id: null
+  calib_mode: line
+  legend_policy: calib_only
+  style:
+    grid: true
+    legend: true
+    seed_line_alpha: 0.70
+    seed_line_width: 1.2
+    calib_alpha: 0.85
+    calib_line_width: 2.0

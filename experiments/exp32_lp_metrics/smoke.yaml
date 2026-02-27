@@ -1,0 +1,45 @@
+exp_name: exp32_lp_metrics
+output_root: results
+run_name: fig3a_metrics_smoke
+append_timestamp: true
+
+seed: 0
+
+artifacts_root: artifacts
+cache_root: artifacts
+
+eval_id: ""  # override required
+
+device: cpu
+
+pretrain:
+  root: results
+  exp_name: exp10_center_pretrain
+  run_name: ""  # override required
+  ckpt_subdir: ckpts
+
+dataset:
+  kind: pcam_h5
+  data_root: ""  # override required
+  img_size: 96
+  batch_size: 256
+  num_workers: 2
+  strict: true
+  x_path_template: camelyonpatch_level_2_split_{split}_x.h5
+  y_path_template: camelyonpatch_level_2_split_{split}_y.h5
+  labels_key: y
+
+embedding:
+  layer: stage4
+  dtype: fp16
+
+probe:
+  lambda: 1.0
+  split_train: train
+  split_eval: val
+
+instability:
+  k: 10
+  tau: 0.30
+
+write_done_file: true

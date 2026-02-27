@@ -1,0 +1,15 @@
+# Minimal single-run configuration for this experiment.
+# Copy this folder and edit values.
+
+exp:
+  name: exp00_template
+  run_name: __REPLACE_WITH_RUN_NAME__
+
+paths:
+  # Repository-relative outputs by default.
+  results_root: results
+  artifacts_root: artifacts
+
+seed: 0
+
+# Add experiment-specific sections below.

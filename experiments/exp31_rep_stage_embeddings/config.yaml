@@ -1,0 +1,42 @@
+exp_name: exp31_rep_stage_embeddings
+output_root: results
+run_name: rep_metrics
+append_timestamp: true
+
+seed: 0
+
+artifacts_root: artifacts
+
+analysis:
+  split: val
+  layers: [stage1, stage2, stage3, stage4]
+
+  # Preferred (scripts-thin): explicitly point to the exp30 run directory
+  # and let exp31 derive analysis.runs from exp30's summary.json.
+  #
+  # upstream_exp30:
+  #   # Option A: point directly to the exp30 run dir
+  #   run_dir: results/exp30_rep_compute/extract_embeddings
+  #
+  #   # Option B: resolve via (output_root, exp_name, run_name)
+  #   # output_root: results
+  #   # exp_name: exp30_rep_compute
+  #   # run_name: extract_embeddings
+  upstream_exp30: null
+
+  # Provide feat_ids per ckpt and layer.
+  # Typically produced by exp30 summary (results/exp30_rep_compute/<run>/summary.json).
+  #
+  # runs:
+  #   - name: large_scratch_seed0
+  #     ckpts:
+  #       - ckpt: step_000000.pt
+  #         step: 0
+  #         feat_ids:
+  #           stage1: feat_xxxxx
+  #           stage2: feat_yyyyy
+  #           stage3: feat_zzzzz
+  #           stage4: feat_wwwww
+  runs: []
+
+write_done_file: true

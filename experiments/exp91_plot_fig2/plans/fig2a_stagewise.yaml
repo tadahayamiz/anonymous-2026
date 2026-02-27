@@ -1,0 +1,26 @@
+# Fig2a: stage-wise localization (CKA only)
+exp_name: exp91_plot_fig2
+output_root: results
+run_name: fig2a_stagewise
+append_timestamp: false
+seed: 0
+artifacts_root: artifacts
+
+plot:
+  mode: single
+  # Provide one analysis id (or override at runtime)
+  analysis_id: null
+  stages: [stage1, stage2, stage3, stage4]
+  emphasize: [stage4]
+  x_axis: pair_index
+  show_pair_transition: false
+  title: "Stage-wise drift (CKA)"
+  subtitle: "PCam val, consecutive checkpoints"
+  x_label: "late-phase checkpoint pair index"
+  y_label: "linear CKA"
+  outputs: [cka]
+  out_prefix: fig2a
+  legend_policy: stages_only
+  style:
+    grid: true
+    legend: true

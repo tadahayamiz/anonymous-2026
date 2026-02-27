@@ -1,0 +1,5 @@
+# same structure as exp05_plot_fig2/sweep.yaml
+# overwrite analysis.input_runs for multiple runs
+analysis:
+  input_runs:
+    - [large_scratch_seed0]

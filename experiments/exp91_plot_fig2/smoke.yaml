@@ -1,0 +1,15 @@
+exp_name: exp91_plot_fig2
+output_root: results
+run_name: fig2_smoke
+append_timestamp: false
+
+seed: 0
+
+artifacts_root: artifacts
+
+plot:
+  # ====== REAL DATA REQUIRED ======
+  analysis_id: __REPLACE_WITH_ANALYSIS_ID__
+  emphasize: [stage4]
+
+write_done_file: true

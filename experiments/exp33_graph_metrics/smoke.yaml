@@ -1,0 +1,10 @@
+exp_name: exp33_graph_metrics
+run_name: smoke
+output_root: results
+use_artifacts: true
+seed: 0
+
+graph:
+  k: 20
+  mode: mutual
+  leiden: false

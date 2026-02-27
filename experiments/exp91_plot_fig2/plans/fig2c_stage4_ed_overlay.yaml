@@ -1,0 +1,27 @@
+# Fig2c: stage4 effective dimension (ED) overlay across seeds (no calibration)
+exp_name: exp91_plot_fig2
+output_root: results
+run_name: fig2c_stage4_ed_overlay
+append_timestamp: false
+seed: 0
+artifacts_root: artifacts
+
+plot:
+  mode: overlay_lines
+  analysis_ids_file: null
+  stages: [stage4]
+  emphasize: [stage4]
+  x_axis: pair_index
+  show_pair_transition: false
+  title: "Stage4 geometry (ED)"
+  subtitle: "PCam val, late-phase consecutive checkpoints"
+  x_label: "late-phase checkpoint pair index"
+  y_label: "effective dimension (PR)"
+  outputs: [ed]
+  out_prefix: fig2c
+  legend_policy: none
+  style:
+    grid: true
+    legend: false
+    seed_line_alpha: 0.70
+    seed_line_width: 1.2

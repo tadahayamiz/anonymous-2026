@@ -1,0 +1,107 @@
+exp_name: exp92_plot_fig3
+run_name: run
+append_timestamp: false
+output_root: results
+
+seed: 0
+
+# Required: where artifacts live
+artifacts_root: artifacts
+
+# Fig3 (paper) inputs
+# Provide via env for a runnable default config (set these in your run cell).
+# New (paper, k-means): exp35 analysis_id(s)
+kmeans_analysis_ids: ${KMEANS_ANALYSIS_IDS}  # comma-separated or JSON-like list
+
+# Legacy inputs (kept for backward compatibility)
+graph_analysis_id: ${GRAPH_ANALYSIS_ID}  # exp33 analysis_id (graph_metrics.json)
+lp_analysis_id: ${LP_ANALYSIS_ID}        # exp32 analysis_id (tables/fig3a_metrics.csv)
+
+# Plot controls (paper-first).
+# We intentionally keep Fig3 minimal by default:
+#   A: flip rate (consecutive vs seed-noise)
+#   B: prototype turnover (consecutive vs seed-noise)
+#   C: scatter (flip vs turnover)
+# Other panels (e.g., Leiden NMI, decoupling, exemplars) are optional and OFF by default.
+plot:
+  mode: paper  # paper | legacy
+  # Paper Fig3 (k-means):
+  #   - kmeans_ari: ARI vs K for Floor (same ckpt, different init) vs Consecutive (t,t+1)
+  #   - kmeans_heatmap: contingency heatmaps (Floor / Consecutive) for representative_K
+  outputs: [kmeans_ari, kmeans_heatmap]
+  # If not provided, representative_K is read from exp35 analysis manifest.
+  kmeans:
+    representative_K: null
+
+  # Legacy outputs (choose from): flip, nmi, proto, scatter, decoupling, exemplars
+  show_seed_noise: true
+  proto_mode: centroid_topm  # centroid_topm | medoid_approx | intra_degree
+  export:
+    # Vector-first exports (paper-ready). Default: SVG only.
+    # To also export raster, set formats: [svg, png].
+    formats: [svg, pdf, png]
+  figure:
+    dpi: 220
+    figsize: [5.4, 4.2]
+  boxplot:
+    showfliers: false
+  titles:
+    enabled: false
+    prefix: ""
+
+# Panel C settings
+decouple:
+  x: leiden_nmi  # or leiden_flip_rate
+
+# Exemplar / prototype-gallery panels
+# NOTE (paper/base4-fig3): Fig3 no longer depends on exp40_exemplars.
+# Keep these OFF by default to avoid requiring artifacts/eval/*/exemplars.json.
+# (Smoke tests also keep these OFF.)
+plot_exemplars: false
+
+# Reads exp40 exemplars.json and plots prototype-gallery turnover@M (legacy).
+plot_prototype_gallery: false
+
+# Exemplar selection (only used when plot_exemplars=true)
+exemplar:
+  n_cases: 1
+  max_candidates_use: 64
+  # Structural gating (robust to the historical cos=1 issue).
+  # Ensures the exemplar grid is interpretable (Common/A-only/B-only are present).
+  struct:
+    min_common: 1
+    min_a_only: 1
+    min_b_only: 1
+    # Optional: enforce sufficiently low Jaccard if available in exemplars.json.
+    max_jaccard: 0.6
+  # Optional: pair-level gating (requires graph_analysis_id + lp_analysis_id).
+  # Recommended for the paper figure: require meaningful flip while keeping LP stable.
+  pair:
+    require: true
+    min_flip_rate: 0.05
+    max_lp_delta: 0.005
+  qc:
+    # Heuristics to avoid blank/washed-out/blurry patches common in PCam.
+    max_white_frac: 0.75
+    min_contrast: 12.0
+    min_sharpness: 40.0
+  relax_qc:
+    # Deterministic relax schedule to avoid "no exemplar" runs.
+    # Stages (in order):
+    #  - stage0: struct + (optional) pair + qc
+    #  - stage1: struct + (optional) pair + relaxed qc
+    #  - stage2: struct + qc
+    #  - stage3: struct + relaxed qc
+    #  - stage4: fallback (top-ranked candidate)
+    stage1_max_white_frac: 0.85
+    stage1_min_contrast: 8.0
+    stage1_min_sharpness: 25.0
+
+# Only required when plot_exemplars=true
+# Provide via env for a runnable default config.
+eval_id: ${EVAL_ID}  # exp20 eval_id (expects eval/{eval_id}/exemplars.json)
+
+# Dataset access for plotting (currently PCam H5)
+paths:
+  pcam_h5_dir: ${PCAM_H5_DIR}
+  # images_key: images  # optional

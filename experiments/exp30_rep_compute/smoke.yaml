@@ -1,0 +1,36 @@
+exp_name: exp30_rep_compute
+output_root: results
+run_name: extract_embeddings_smoke
+append_timestamp: true
+
+seed: 0
+device: cuda
+
+artifacts_root: artifacts
+
+dataset:
+  kind: pcam_h5
+  data_root: __REPLACE_WITH_PCAM_H5_ROOT__
+  img_size: 96
+  indices_seed: 0
+  n_samples: 512
+  batch_size: 256
+  num_workers: 2
+  splits: [val]
+
+pretrain:
+  root: __REPLACE_WITH_PRETRAIN_ROOT__
+  exp_name: exp10_center_pretrain
+  run_name: __REPLACE_WITH_RUN_NAME__
+  ckpt_subdir: ckpts
+
+ckpt_policy:
+  max_ckpts: 2
+  start_from_step: null
+
+embedding:
+  layers: [stage3, stage4]
+  dtype: fp16
+  cache_policy: use
+
+write_done_file: true

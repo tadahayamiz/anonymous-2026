@@ -1,0 +1,24 @@
+# experiments/exp80_plot_training_diagnostics/config.yaml
+
+run_dir: null
+
+output_root: null
+run_name: null
+
+input:
+  pretrain_root: null
+  pretrain_exp: null
+  pretrain_run: null
+  pretrain_run_dir: null
+
+plot:
+  save_dir: plots
+  filename: training_loss_ckpts.png
+  dpi: 200
+  show_plateau: true
+  show_ckpt_lines: true
+  figsize: [6, 4]
+
+analysis:
+  loss_key: loss
+  step_key: step

@@ -1,0 +1,135 @@
+seed: 0
+
+output_root: results
+exp_name: exp10_ssl_pretrain
+run_name: default
+
+# -----------------------------------------------------------------------------
+# DEFAULT (non-smoke) CONFIG
+#
+# This file is the *large/main* default used for real runs.
+# It is aligned with the legacy "successful" baseline (exp01 center_pretrain):
+#   - aug = weak
+#   - lr = 1e-3
+#   - batch = 256
+#   - epochs = 50
+#   - n_samples = 200000
+#   - amp = true
+#   - checkpoint sampling + plateau early-stop
+#
+# Smoke/parity configs live elsewhere (e.g., canonical_bt_resnet18.yaml).
+# -----------------------------------------------------------------------------
+
+# Augmentation policy
+# - bt:     Barlow Twins preset (color jitter strength + optional blur)
+# - strong/weak: generic presets
+aug:
+  name: weak
+
+# Dataset can be switched by editing this block only.
+# Defaults are aligned with exp10 (h5_pair with templates under <PCAM_H5_ROOT>/pcam/...).
+# - toy: pytest only
+# - pcam_h5: torchvision-style PCam H5 root
+# - h5_pair: generic pair-H5 (recommended for CRC once converted)
+dataset:
+  kind: h5_pair
+  data_root: __REPLACE_WITH_PCAM_H5_ROOT__
+  x_path_template: pcam/camelyonpatch_level_2_split_{split}_x.h5
+  y_path_template: pcam/camelyonpatch_level_2_split_{split}_y.h5
+  split_name_map:
+    val: valid
+
+split: train
+
+# SSL algorithm
+ssl:
+  method: bt        # bt | simsiam | dino
+  lambda_offdiag: 0.005
+  # dino only
+  out_dim: 4096
+  teacher_temp: 0.04
+  student_temp: 0.1
+  center_momentum: 0.9
+  ema_momentum: 0.996
+
+# Backbone / head
+model:
+  backbone: resnet18     # resnet18 | vit
+  vit_name: vit_small_patch16_224
+  imagenet_pretrained: false
+
+  # Defaults aligned with exp10 BT-ResNet config
+  proj_hidden_dim: 2048
+  proj_out_dim: 256
+  pred_hidden_dim: 128
+
+train:
+  img_size: 96
+  batch_size: 256
+  num_workers: 2
+  epochs: 50
+  lr: 1.0e-3
+  weight_decay: 1.0e-6
+  amp: true
+
+  # Fail fast if loss becomes non-finite (prevents wasting long runs).
+  fail_on_nonfinite: true
+
+regime:
+  name: large
+  n_samples: 200000
+
+checkpoint_sampling:
+  # Save multiple checkpoints during training (for stability/plateau analyses)
+  #
+  # Recommended (MICCAI-facing) mode:
+  #   - detect plateau using EMA-smoothed training loss
+  #   - keep a symmetric window around the plateau (pre/post checkpoints)
+  #
+  # Legacy late-phase sampling is still supported by disabling early_stop or omitting EMA keys.
+
+  # Sample every N steps (checkpoint granularity for the window)
+  every_n_steps: 200
+
+  # Total checkpoints to keep for the early-stop neighborhood
+  max_ckpts: 30
+  rolling_keep_last: true
+
+  # Do NOT stop just because the rolling buffer is full; stop is controlled by early_stop.
+  stop_when_buffer_full: false
+
+  # Reduce IO: sample checkpoints are model-only by default (no optimizer state).
+  save_optimizer: false
+
+  # Plateau-style early stop
+  early_stop:
+    enabled: true
+
+    # EMA plateau mode (recommended)
+    mode: ema_plateau_window
+    ema_alpha: 0.01
+
+    # Plateau if relative improvement over the last window is below threshold
+    improve_window_steps: 2000
+    min_rel_improve: 0.01
+
+    # Require the condition for multiple consecutive windows (slightly late but still standard)
+    patience_windows: 3
+
+    # Avoid triggering in the very early steep-loss regime
+    warmup_steps: 4000
+
+    # Ensure a symmetric neighborhood: defer plateau until pre-buffer is filled
+    require_pre_buffer_full: true
+
+    # Legacy knobs (kept for compatibility; unused in EMA-plateau mode)
+    rel_delta: 0.002
+    no_improve_steps: 1000
+    post_plateau_steps: 8000
+    require_buffer_full: true
+
+checkpoint:
+  save_last: true
+  save_last_optimizer: false
+
+write_done_file: true

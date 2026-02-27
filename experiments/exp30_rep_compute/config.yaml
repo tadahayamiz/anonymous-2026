@@ -1,0 +1,41 @@
+exp_name: exp30_rep_compute
+output_root: results
+run_name: extract_embeddings
+append_timestamp: true
+
+seed: 0
+device: cuda
+
+# Artifact root (features will be stored under artifacts/features/<feat_id>/...)
+artifacts_root: artifacts
+
+dataset:
+  kind: pcam_h5
+  data_root: __DUMMY_DATA_ROOT__   # override to real pcam_h5 root
+  img_size: 96
+  indices_seed: 0
+  n_samples: 3000
+  batch_size: 256
+  num_workers: 2
+  splits: [val]
+
+pretrain:
+  root: results
+  exp_name: exp10_center_pretrain
+  run_name: large_scratch_seed0
+  ckpt_subdir: ckpts
+  # used only when run_name is empty (non-strict)
+  regime: large
+  seed: 0
+  init_mode: scratch
+
+ckpt_policy:
+  max_ckpts: 30
+  start_from_step: null
+
+embedding:
+  layers: [stage1, stage2, stage3, stage4]
+  dtype: fp16
+  cache_policy: use   # use | refresh
+
+write_done_file: true

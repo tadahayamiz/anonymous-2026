@@ -1,0 +1,7 @@
+name: dino_vit
+ssl:
+  method: dino
+  out_dim: 4096
+model:
+  backbone: vit
+  vit_name: vit_small_patch16_224

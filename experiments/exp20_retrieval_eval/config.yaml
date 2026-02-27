@@ -1,0 +1,34 @@
+exp_name: exp20_retrieval_eval
+output_root: results
+run_name: large_seed0
+seed: 0
+device: cuda
+pretrain:
+  root: results
+  exp_name: exp10_ssl_pretrain
+  # NOTE: required by exp20 (no auto inference). Override this per run.
+  run_name: "__TO_BE_OVERRIDDEN__"
+  regime: large
+  seed: 0
+  init_mode: scratch
+ckpt_policy:
+  max_ckpts: 30
+dataset:
+  kind: pcam_h5
+  data_root: "__TO_BE_OVERRIDDEN__"
+  img_size: 96
+  n_samples: 3000
+  indices_seed: 0
+  batch_size: 256
+  num_workers: 2
+embedding:
+  layer: stage4
+  dtype: fp16
+  cache_policy: refresh
+retrieval:
+  split: val
+  k:
+  - 10
+  - 20
+  pair_mode: consecutive
+write_done_file: true

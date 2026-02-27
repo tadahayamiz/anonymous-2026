@@ -1,0 +1,5 @@
+name: bt_resnet
+ssl:
+  method: bt
+model:
+  backbone: resnet18

@@ -1,0 +1,37 @@
+exp_name: exp33_graph_metrics
+run_name: run
+output_root: results
+use_artifacts: true
+
+run_mode: smoke  # smoke|real (real requires extras: pip install -e .[graph])
+
+# Required: eval_id from exp20_retrieval_eval.
+# If empty, the runner will try env var EVAL_ID.
+eval_id: ""
+
+seed: 0
+
+graph:
+  k: 20
+  mode: mutual   # directed|undirected|mutual
+  resolution: 1.0
+  late_phase_window: 50
+  pair_mode: consecutive
+  leiden: false  # smoke default; run_mode=real forces true
+
+  # Fig3 prototype gallery (cluster-free) settings
+  top_m: 3
+
+  # Prototype definition mode(s).
+  # - centroid_topm: top-M closest to cluster centroid (cosine, normalized)
+  # - medoid_approx: approximate medoid per cluster (candidate-restricted)
+  # - intra_degree: legacy (cluster-internal degree on kNN graph)
+  proto_mode: centroid_topm
+  proto_modes: [centroid_topm, medoid_approx]
+  medoid_candidates_L: 50
+
+  # Paper run: always compute algorithmic noise floor (same ckpt, seed0 vs seed1)
+  compute_seed_noise: true
+  baseline_seed_a: 0
+  baseline_seed_b: 1
+

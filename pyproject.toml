@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "path-ssl-stability"
+version = "0.1.0"
+description = "Empirical stability and reuse analysis for pathology SSL encoders."
+readme = "README.md"
+requires-python = ">=3.10"
+
+# core dependencies
+dependencies = [
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+]
+
+# for experiments
+bench = [
+  "numpy",
+  "tqdm",
+  "matplotlib",
+  "scikit-learn",
+  "pillow",
+
+  "torch",
+  "torchvision",
+  "timm",
+]
+
+graph = [
+  "python-igraph",
+  "leidenalg",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

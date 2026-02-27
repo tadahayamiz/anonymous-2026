@@ -1,0 +1,35 @@
+# experiments/exp34_rep_calib_fp/config.yaml
+
+exp_name: exp34_rep_calib_fp
+run_name: calib_fp
+append_timestamp: false
+output_root: results
+seed: 0
+
+artifacts:
+  kind: local
+  root: ${oc.env:ARTIFACTS_ROOT,artifacts}
+
+calib:
+  split: val
+  layers: [stage1, stage2, stage3, stage4]
+
+  # Link to two exp30 runs that differ only by dtype.
+  # Provide run_dir directly or (output_root, exp_name, run_name).
+  upstream_exp30_fp16:
+    run_dir: ""
+    output_root: results
+    exp_name: exp30_rep_compute
+    run_name: rep_fp16
+
+  upstream_exp30_fp32:
+    run_dir: ""
+    output_root: results
+    exp_name: exp30_rep_compute
+    run_name: rep_fp32
+
+  # Choose checkpoints used for calibration.
+  # Option A: explicitly specify steps (preferred for reproducibility).
+  ckpt_steps: []
+  # Option B: pick n_ckpts evenly spaced from the available ckpts (if ckpt_steps is empty).
+  n_ckpts: 5

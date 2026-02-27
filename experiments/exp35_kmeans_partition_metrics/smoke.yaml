@@ -1,0 +1,25 @@
+# experiments/exp35_kmeans_partition_metrics/smoke.yaml
+
+exp_name: exp35_kmeans_partition_metrics
+run_name: smoke
+append_timestamp: true
+
+seed: 0
+output_root: results
+artifacts_root: artifacts
+
+# In CI / toy runs, point this to a toy eval artifact.
+eval_id: ""
+
+late_phase_window: 3
+split: val
+
+kmeans:
+  Ks: [5, 10]
+  floor_restarts: 4
+  max_iter: 50
+  tol: 1.0e-4
+  random_state: 0
+
+heatmap:
+  representative_K: 5
